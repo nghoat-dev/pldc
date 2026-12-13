@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Pháp luật đại cương (HaUI) - Đề cương &amp; Ngân hàng đề thi</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" id="brandHome" role="button" tabindex="0">
+          <div class="brand-badge" aria-hidden="true">⚖️</div>
+          <div>
+            <h1 class="brand-title">Pháp luật đại cương • HaUI</h1>
+            <p class="brand-sub">Đề cương hệ thống • Ngân hàng đề thi • Tự luận &amp; Thừa kế</p>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            id="globalSearchInput"
+            type="search"
+            placeholder="Tìm khái niệm, điều luật, câu hỏi, mã đề... (vd: tham nhung, gia dinh, 3326)"
+            autocomplete="off"
+          />
+          <button id="clearSearchBtn" class="icon-btn hidden" title="Xóa tìm kiếm" aria-label="Xóa tìm kiếm">✕</button>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="printOutlineBtn" class="btn btn-ghost btn-sm" title="In đề cương ra giấy / PDF">🖨️ In đề cương</button>
+          <button id="themeToggle" class="btn btn-ghost btn-sm" title="Đổi giao diện Sáng / Tối">🌙 Tối</button>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <button class="nav-tab active" data-tab="dashboard">📊 Tổng quan</button>
+        <button class="nav-tab" data-tab="outline">📘 Đề cương lý thuyết</button>
+        <button class="nav-tab" data-tab="quiz">📝 Trắc nghiệm &amp; Thi thử</button>
+        <button class="nav-tab" data-tab="essay">✍️ Tự luận &amp; Thừa kế</button>
+        <button class="nav-tab" data-tab="gallery">🗂️ Kho đề thi gốc (49)</button>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <!-- Search Results Panel (shown when searching) -->
+      <section id="searchResultsPanel" class="search-results-panel hidden" aria-live="polite"></section>
+
+      <!-- Tab 1: Dashboard -->
+      <section id="tab-dashboard" class="tab-panel active"></section>
+
+      <!-- Tab 2: Outline -->
+      <section id="tab-outline" class="tab-panel"></section>
+
+      <!-- Tab 3: Quiz & Mock Exam & Flashcard -->
+      <section id="tab-quiz" class="tab-panel"></section>
+
+      <!-- Tab 4: Essays & Case Studies & Inheritance -->
+      <section id="tab-essay" class="tab-panel"></section>
+
+      <!-- Tab 5: Original Materials & Exam Gallery -->
+      <section id="tab-gallery" class="tab-panel"></section>
+    </main>
+
+    <footer class="app-footer">
+      <p>
+        Tổng hợp từ 49 tài liệu &amp; đề thi môn <strong>Pháp luật đại cương (HaUI)</strong> tại
+        <code>tiktik.id.vn/haui</code> và bộ đề cương 46 trang • Chạy 100% offline trên trình duyệt.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Lightbox Modal for Exam Images -->
+  <div id="imageLightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-backdrop"></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <div>
+          <h3 id="lightboxTitle">Xem đề thi gốc</h3>
+          <p id="lightboxMeta" class="muted"></p>
+        </div>
+        <div class="lightbox-controls">
+          <button id="lbZoomOut" class="btn btn-ghost btn-sm" title="Thu nhỏ">➖</button>
+          <span id="lbZoomLabel" class="zoom-label">100%</span>
+          <button id="lbZoomIn" class="btn btn-ghost btn-sm" title="Phóng to">➕</button>
+          <button id="lbRotate" class="btn btn-ghost btn-sm" title="Xoay 90°">🔄 Xoay</button>
+          <button id="lbToggleText" class="btn btn-secondary btn-sm" title="Hiện/Ẩn văn bản đã số hóa">📄 Bản chữ</button>
+          <button id="lbPrev" class="btn btn-ghost btn-sm" title="Ảnh trước (←)">◀</button>
+          <button id="lbNext" class="btn btn-ghost btn-sm" title="Ảnh sau (→)">▶</button>
+          <a id="lbDownload" class="btn btn-primary btn-sm" download>⬇️ Tải ảnh</a>
+          <button id="lbClose" class="btn btn-danger btn-sm" title="Đóng (Esc)">✕</button>
+        </div>
+      </div>
+      <div class="lightbox-body" id="lightboxBody">
+        <div class="lightbox-img-pane" id="lbImgPane">
+          <img id="lbImage" src="" alt="Ảnh đề thi gốc" />
+        </div>
+        <aside class="lightbox-text-pane" id="lbTextPane">
+          <div class="lb-text-head">
+            <strong>Nội dung đã số hóa</strong>
+            <span id="lbLegibility" class="tag"></span>
+          </div>
+          <pre id="lbTranscript" class="lb-transcript"></pre>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data scripts (global window.PLDC_DATA for file:// & http:// compatibility) -->
+  <script src="data/outline.js"></script>
+  <script src="data/questions.js"></script>
+  <script src="data/essays.js"></script>
+  <script src="data/materials.js"></script>
+
+  <!-- App scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/outline.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/essay.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

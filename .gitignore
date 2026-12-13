@@ -1,0 +1,7 @@
+OnTap_PhapLuatDaiCuong_HaUI/
+*.zip
+.vercel/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
